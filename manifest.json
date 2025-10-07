@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "Buuzzr - Interview Assistant",
+  "version": "1.0",
+  "description": "Master your interviews with AI-powered practice. Get personalized feedback and accelerate your career growth.",
+  "oauth2": {
+    "client_id": "372772514971-mmr8hnilnp49t4jh73mn1jsbm0i84sfq.apps.googleusercontent.com",
+    "scopes": [
+      "https://www.googleapis.com/auth/userinfo.profile",
+      "https://www.googleapis.com/auth/userinfo.email"
+    ]
+  },
+  "permissions": [
+    "identity",
+    "activeTab",
+    "tabCapture",
+    "microphone",
+    "storage",
+    "https://*.googleapis.com/*",
+    "scripting"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://meet.google.com/*", "https://zoom.us/*", "https://*.zoom.us/*", "https://teams.microsoft.com/*"],
+      "js": ["content-script.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "host_permissions": [
+    "https://generativelanguage.googleapis.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "images/icon16.png",
+      "48": "images/icon48.png",
+      "128": "images/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "images/icon16.png",
+    "48": "images/icon48.png",
+    "128": "images/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}
